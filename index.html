@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mati Artisan Hub — Authentic Filipino Craftsmanship</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      Mati<span>Artisan Hub</span>
+    </div>
+    <div class="nav-links">
+      <a href="#gallery">Shop</a>
+      <a href="#tracking">Track Order</a>
+      <a href="#checkout">Checkout</a>
+    </div>
+    <div class="nav-right">
+      <select class="currency-select" id="currencySelect" onchange="updateCurrency()">
+        <option value="USD">USD $</option>
+        <option value="EUR">EUR €</option>
+        <option value="JPY">JPY ¥</option>
+        <option value="GBP">GBP £</option>
+      </select>
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Open cart">
+        🛒 Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <!-- Mobile menu toggle -->
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
+  </nav>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#gallery" onclick="toggleMobileMenu()">Shop</a>
+    <a href="#tracking" onclick="toggleMobileMenu()">Track Order</a>
+    <a href="#checkout" onclick="toggleMobileMenu()">Checkout</a>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">From Mati City, Davao Oriental</p>
+      <h1 class="hero-title">
+        Authentic Filipino<br>
+        <em>Craftsmanship,</em><br>
+        Delivered Worldwide
+      </h1>
+      <p class="hero-sub">
+        Handcrafted goods made by local artisans in Mati City —
+        shipped directly to your doorstep in New York, Tokyo, or Madrid.
+      </p>
+      <div class="hero-btns">
+        <a href="#gallery" class="btn-primary">Shop Collection</a>
+        <a href="#tracking" class="btn-secondary">Track My Order</a>
+      </div>
+      <p class="hero-note">✓ Prices automatically converted to your local currency</p>
+    </div>
+  </section>
+
+  <!-- ===== AI CURRENCY CONVERTER STRIP ===== -->
+  <div class="converter-strip">
+    <span class="converter-label">AI Currency Converter</span>
+    <div class="converter-group">
+      <span class="converter-prefix">₱</span>
+      <input class="converter-input" type="number" id="phpInput" value="2500" oninput="convertCurrency()" placeholder="PHP amount">
+    </div>
+    <span class="converter-arrow">→</span>
+    <span class="converter-result" id="convertedResult">$45.09</span>
+    <select class="currency-select" id="converterCurrency" onchange="convertCurrency()">
+      <option value="USD">USD $</option>
+      <option value="EUR">EUR €</option>
+      <option value="JPY">JPY ¥</option>
+      <option value="GBP">GBP £</option>
+    </select>
+    <span class="converter-divider">|</span>
+    <input class="converter-input converter-input--sm" type="number" id="cmInput" value="30" oninput="convertCm()" placeholder="cm">
+    <span class="converter-arrow">→</span>
+    <span class="converter-result" id="inchResult">11.81 in</span>
+  </div>
+
+  <!-- ===== PRODUCT GALLERY ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <h2 class="section-title">Our Collection</h2>
+      <div class="section-filter" id="filterButtons">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('bags', this)">Bags</button>
+        <button class="filter-btn" onclick="filterProducts('home', this)">Home</button>
+        <button class="filter-btn" onclick="filterProducts('jewelry', this)">Jewelry</button>
+      </div>
+    </div>
+    <!-- Product cards rendered by JS -->
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-label">SSL Secured</div>
+      <div class="trust-sub">256-bit encryption</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">✈️</div>
+      <div class="trust-label">Worldwide Shipping</div>
+      <div class="trust-sub">DHL & FedEx partners</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⭐</div>
+      <div class="trust-label">Verified Sellers</div>
+      <div class="trust-sub">Direct from artisans</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💚</div>
+      <div class="trust-label">Money-Back Guarantee</div>
+      <div class="trust-sub">30-day returns</div>
+    </div>
+  </div>
+
+  <!-- ===== SHIPPING TRACKER ===== -->
+  <section class="tracking-section" id="tracking">
+    <div class="tracking-box">
+      <h2 class="section-title" style="text-align:center">Track Your Order</h2>
+      <p class="tracking-sub">Enter your Tracking ID to see real-time status</p>
+
+      <div class="track-input-row">
+        <input class="track-input" type="text" id="trackInput"
+          placeholder="e.g. MATI-2025-001234" value="MATI-2025-001234">
+        <button class="track-btn" onclick="showTracking()">Track</button>
+      </div>
+
+      <!-- Tracking result (hidden until searched) -->
+      <div id="trackingTimeline" style="display:none">
+        <div class="tracking-summary">
+          <div>
+            <div class="tracking-id-label">Tracking ID</div>
+            <div class="tracking-id-value" id="trackingIdDisplay">MATI-2025-001234</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tracking-id-label">Estimated arrival</div>
+            <div class="tracking-eta">May 21–24, 2026</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot tl-done">📦</div>
+            <div class="tl-text">
+              <h4>Order Packed</h4>
+              <p>Mati City, Davao Oriental</p>
+            </div>
+            <div class="tl-time">May 8, 9:00 AM</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-done">🚚</div>
+            <div class="tl-text">
+              <h4>Picked Up by Courier</h4>
+              <p>FedEx Philippines</p>
+            </div>
+            <div class="tl-time">May 8, 2:30 PM</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-active">✈️</div>
+            <div class="tl-text">
+              <h4>In Transit — International</h4>
+              <p>Port of Manila → LAX</p>
+            </div>
+            <div class="tl-time">In Progress</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏭</div>
+            <div class="tl-text">
+              <h4>Customs Clearance</h4>
+              <p>Port of Entry</p>
+            </div>
+            <div class="tl-time">Pending</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏠</div>
+            <div class="tl-text">
+              <h4>Delivered to Your Door</h4>
+              <p>Your address</p>
+            </div>
+            <div class="tl-time">Estimated May 22</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHECKOUT ===== -->
+  <section class="checkout-section" id="checkout">
+    <h2 class="section-title" style="text-align:center">Checkout</h2>
+    <p class="checkout-sub">Guest checkout — no account needed</p>
+
+    <div class="checkout-grid">
+      <!-- LEFT: Shipping Form -->
+      <div class="checkout-form">
+        <h3 class="form-section-title">Shipping Details</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fname">First Name</label>
+            <input class="form-input" type="text" id="fname" placeholder="Juan" oninput="validateField(this,'name')">
+            <div class="form-error">Required field</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lname">Last Name</label>
+            <input class="form-input" type="text" id="lname" placeholder="Dela Cruz" oninput="validateField(this,'name')">
+            <div class="form-error">Required field</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" placeholder="juan@email.com" oninput="validateField(this,'email')">
+          <div class="form-error">Please enter a valid email</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="address">Shipping Address</label>
+          <input class="form-input" type="text" id="address" placeholder="123 Main Street, City" oninput="validateField(this,'name')">
+          <div class="form-error">Required field</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="country">Country</label>
+            <select class="form-input" id="country">
+              <option>United States</option>
+              <option>Japan</option>
+              <option>Spain</option>
+              <option>Germany</option>
+              <option>Australia</option>
+              <option>Philippines</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="zip">ZIP / Postal Code</label>
+            <input class="form-input" type="text" id="zip" placeholder="10001" oninput="validateField(this,'zip')">
+            <div class="form-error">Enter a valid postal code</div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" onclick="submitCheckout()">Place Order</button>
+
+        <div class="trust-signals">
+          <div class="ts-item">🔒 Secure Checkout</div>
+          <div class="ts-item">💚 Money Back Guarantee</div>
+          <div class="ts-item">✈️ Free Tracking</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div class="order-summary">
+        <h3 class="summary-title">Order Summary</h3>
+        <div id="summaryItems">
+          <p class="summary-empty">Add items from the gallery to see your order summary.</p>
+        </div>
+        <div class="summary-total" id="summaryTotal" style="display:none">
+          <span>Total</span>
+          <span id="totalPrice">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL PROOF NOTIFICATION ===== -->
+  <div class="social-proof" id="socialProof">
+    <div id="spText">
+      <span class="sp-flag">🇪🇸</span>
+      <span class="sp-name">Carlos from Madrid</span><br>
+      <span class="sp-action">just purchased the woven bag!</span>
+    </div>
+  </div>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="drawerTotal">$0.00</span>
+      </div>
+      <button class="checkout-now" onclick="toggleCart(); window.location.href='#checkout'">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="page-footer">
+    <strong>Mati Artisan Hub</strong> — Connecting Filipino craftsmanship to the world<br>
+    <span>Mati City, Davao Oriental, Philippines</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
